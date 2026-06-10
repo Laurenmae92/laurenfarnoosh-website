@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lauren Farnoosh — International Franchise Expansion Consultant</title>
+  <meta name="description" content="Lauren Farnoosh is an international franchise expansion consultant helping retailers, restaurants, fitness and wellness concepts expand across global markets." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal:  { DEFAULT: '#045D5D', dark: '#034848', light: '#067070' },
+            cream: { DEFAULT: '#FAF9F6', dark: '#F0EDE6' },
+            ink:   '#1A1A1A',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html { font-family: 'Inter', system-ui, sans-serif; }
+    .serif { font-family: Georgia, Cambria, serif; }
+    .nav-link { position: relative; transition: color 0.2s; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 1.5px; background: #045D5D;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .section-fade { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .section-fade.visible { opacity: 1; transform: translateY(0); }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(4,93,93,0.12); }
+    .btn-primary { background: #045D5D; color: #ffffff; border: 1.5px solid #045D5D; transition: background 0.2s, color 0.2s; }
+    .btn-primary:hover { background: #034848; border-color: #034848; }
+    .btn-outline { background: transparent; color: #045D5D; border: 1.5px solid #045D5D; transition: background 0.2s, color 0.2s; }
+    .btn-outline:hover { background: #045D5D; color: #ffffff; }
+    .btn-outline-white { background: transparent; color: #ffffff; border: 1.5px solid #ffffff; transition: background 0.2s, color 0.2s; }
+    .btn-outline-white:hover { background: #ffffff; color: #0a0a0a; }
+    #mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body class="bg-white text-black antialiased">
+
+  <!-- ═══════════════════════ NAVIGATION ═══════════════════════ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <button onclick="showPage('home')" class="flex items-center gap-2">
+          <span class="text-teal font-bold text-lg tracking-tight">Lauren Farnoosh</span>
+          <span class="hidden sm:inline text-black text-xs font-light tracking-widest uppercase mt-0.5">Franchise Consultant</span>
+        </button>
+        <nav class="hidden md:flex items-center gap-7">
+          <button onclick="showPage('home')"     class="nav-link text-sm font-medium text-black hover:text-teal" data-page="home">Home</button>
+          <button onclick="showPage('about')"    class="nav-link text-sm font-medium text-black hover:text-teal" data-page="about">About</button>
+          <button onclick="showPage('services')" class="nav-link text-sm font-medium text-black hover:text-teal" data-page="services">Services</button>
+          <button onclick="showPage('partners')" class="nav-link text-sm font-medium text-black hover:text-teal" data-page="partners">Partners</button>
+          <button onclick="showPage('contact')"  class="btn-primary text-sm font-medium px-5 py-2 rounded-sm" data-page="contact">Book a Call</button>
+        </nav>
+        <button id="hamburger" onclick="toggleMobile()" class="md:hidden p-2 text-black hover:text-teal" aria-label="Menu">
+          <svg id="icon-open"  class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-200 px-6">
+      <div class="py-4 flex flex-col gap-4">
+        <button onclick="showPage('home');    toggleMobile()" class="text-sm font-medium text-left text-black hover:text-teal">Home</button>
+        <button onclick="showPage('about');   toggleMobile()" class="text-sm font-medium text-left text-black hover:text-teal">About</button>
+        <button onclick="showPage('services');toggleMobile()" class="text-sm font-medium text-left text-black hover:text-teal">Services</button>
+        <button onclick="showPage('partners');toggleMobile()" class="text-sm font-medium text-left text-black hover:text-teal">Partners</button>
+        <button onclick="showPage('contact'); toggleMobile()" class="btn-primary text-sm font-medium px-5 py-2 rounded-sm text-center">Book a Call</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16">
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 1 — HOME
+    ══════════════════════════════════════════════ -->
+    <div id="page-home" class="page active">
+
+      <!-- HERO: headline left, photo right -->
+      <section class="bg-white text-black min-h-[92vh] flex items-center border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 py-20 w-full">
+          <div class="grid grid-cols-2 gap-8 lg:gap-12 items-center">
+
+            <!-- Left: text -->
+            <div class="section-fade">
+              <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-3 lg:mb-5">International Franchise Expansion</p>
+              <h1 class="text-2xl sm:text-4xl lg:text-6xl font-bold leading-[1.08] tracking-tight mb-4 lg:mb-6 text-black">
+                Scaling Brands<br/>Across Borders.
+              </h1>
+              <p class="serif text-sm lg:text-lg text-black leading-relaxed mb-6 lg:mb-10 hidden sm:block">
+                I help retailers, restaurant groups, fitness concepts, and wellness brands turn domestic success into global growth — structuring the right deals, in the right markets, with the right partners.
+              </p>
+              <div class="flex flex-wrap gap-2 lg:gap-4">
+                <button onclick="showPage('contact')" class="btn-primary px-3 sm:px-7 py-2 lg:py-3 text-xs sm:text-sm font-semibold rounded-sm tracking-wide">Book a Call</button>
+                <button onclick="showPage('services')" class="btn-outline px-3 sm:px-7 py-2 lg:py-3 text-xs sm:text-sm font-semibold rounded-sm tracking-wide hidden sm:block">View Services</button>
+              </div>
+              <!-- Stats row -->
+              <div class="mt-6 lg:mt-12 grid grid-cols-3 gap-2 lg:gap-4 border-t border-gray-100 pt-6 lg:pt-8">
+                <div>
+                  <p class="text-xl lg:text-3xl font-bold text-teal">15+</p>
+                  <p class="text-black text-xs mt-1 hidden sm:block">Years experience</p>
+                </div>
+                <div>
+                  <p class="text-xl lg:text-3xl font-bold text-teal">100+</p>
+                  <p class="text-black text-xs mt-1 hidden sm:block">Brands consulted</p>
+                </div>
+                <div>
+                  <p class="text-xl lg:text-3xl font-bold text-teal">5</p>
+                  <p class="text-black text-xs mt-1 hidden sm:block">Continents</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: photo -->
+            <div class="section-fade flex justify-end">
+              <div class="w-full max-w-[200px] sm:max-w-xs lg:max-w-sm h-56 sm:h-72 lg:h-[480px] rounded-sm overflow-hidden shadow-2xl">
+                <img src="7bad0a3d37fb9a43.jpeg" alt="Lauren Farnoosh" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNERSHIPS snapshot -->
+      <section class="py-20 bg-black">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="text-center mb-12 section-fade">
+            <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-3">Global Network</p>
+            <h2 class="text-3xl font-bold mb-4 text-white">International Partnerships</h2>
+            <p class="serif text-black max-w-xl mx-auto">A curated ecosystem of franchise experts, accelerators, and industry platforms working together to help brands scale across borders.</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 section-fade">
+            <button onclick="showPage('partners')" class="bg-white rounded-sm p-5 text-center card-hover group">
+              <div class="h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="IMG_0682.jpg" alt="Hudson Franchise Ventures" class="max-h-12 max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-black font-medium">Hudson Franchise Ventures</p>
+            </button>
+            <button onclick="showPage('partners')" class="bg-white rounded-sm p-5 text-center card-hover group">
+              <div class="h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="https://www.groeglobal.com/assets/logo-P_XXV0Gz.webp" alt="Groe Global" class="max-h-12 max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-black font-medium">Groe Global</p>
+            </button>
+            <button onclick="showPage('partners')" class="bg-white rounded-sm p-5 text-center card-hover group">
+              <div class="h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="https://thefranchiseentrepreneur.com/assets/logo-BDRIaeZd.png" alt="The Franchise Entrepreneur" class="max-h-12 max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-black font-medium">The Franchise Entrepreneur</p>
+            </button>
+            <button onclick="showPage('partners')" class="bg-teal rounded-sm p-5 text-center card-hover group">
+              <div class="h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="https://images.squarespace-cdn.com/content/v1/680fd05c68425c29f73f3541/85386412-d99b-4198-b008-533c82f376d9/QuayLogoTag-WHT.png" alt="Quay Acceleration" class="max-h-12 max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-white/70 font-medium">Quay Acceleration</p>
+            </button>
+            <button onclick="showPage('partners')" class="bg-white rounded-sm p-5 text-center card-hover group col-span-2 md:col-span-1">
+              <div class="h-14 flex items-center justify-center mx-auto mb-3">
+                <img src="https://growthzonecmsprodeastus.azureedge.net/sites/396/2022/04/MCC-logo.png" alt="Manhattan Chamber of Commerce" class="max-h-12 max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-black font-medium">Manhattan Chamber of Commerce</p>
+            </button>
+          </div>
+          <div class="text-center mt-8 section-fade">
+            <button onclick="showPage('partners')" class="btn-outline-white px-6 py-2.5 text-sm font-semibold rounded-sm">View All Partners →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTORS & AUDIENCES -->
+      <section class="py-20 bg-black">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="text-center mb-12 section-fade">
+            <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-3">Who I Work With</p>
+            <h2 class="text-3xl font-bold text-white">Sectors &amp; Audiences</h2>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 section-fade">
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Retailers</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0L3 16.5m15-3.38a48.474 48.474 0 00-6-.37c-2.032 0-4.034.125-6 .37m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.048 1.837 2.128 0 .771-.483 1.44-1.163 1.877l-.885.553a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0l-.885-.553C2.483 16.69 2 16.02 2 15.25c0-1.08.768-1.967 1.837-2.128.386-.058.773-.111 1.163-.16"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Restaurants</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Franchisors</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Boutique Fitness</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Health &amp; Wellness</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Investors</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Franchise Developers</p>
+            </div>
+            <div class="bg-white rounded-sm p-5 text-center card-hover">
+              <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+              </div>
+              <p class="text-xs font-semibold text-black">Franchisees</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA strip -->
+      <section class="py-20 bg-black">
+        <div class="max-w-3xl mx-auto px-6 text-center section-fade">
+          <h2 class="text-3xl font-bold text-cream mb-4">Ready to take your brand international?</h2>
+          <p class="serif text-gray-300 mb-8 text-lg">Let's talk about your market, your goals, and the right structure to get you there.</p>
+          <button onclick="showPage('contact')" class="bg-white text-teal font-semibold px-8 py-3 rounded-sm text-sm tracking-wide hover:bg-gray-100 transition-colors">Book a Free Strategy Call</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 2 — ABOUT
+    ══════════════════════════════════════════════ -->
+    <div id="page-about" class="page">
+      <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+            <!-- Photo + name block -->
+            <div class="section-fade">
+              <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-4">About Lauren</p>
+              <h1 class="text-4xl font-bold leading-tight mb-8">The bridge between<br/>brand ambition &amp; global reality.</h1>
+              <div class="w-full rounded-sm overflow-hidden shadow-lg">
+                <img src="7bad0a3d37fb9a43.jpeg" alt="Lauren Farnoosh" class="w-full object-cover object-top" />
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Franchise Strategy</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">International Expansion</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Master Franchise</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Investor Relations</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Retail</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">F&amp;B</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Boutique Fitness</span>
+                <span class="text-xs font-medium bg-teal/8 text-teal px-3 py-1.5 rounded-sm">Health &amp; Wellness</span>
+              </div>
+            </div>
+
+            <!-- Bio -->
+            <div class="section-fade space-y-5 lg:pt-20">
+              <p class="serif text-[1.05rem] leading-relaxed text-black">
+                Lauren Farnoosh is an international franchise expansion consultant with deep expertise in cross-border brand growth. She partners with retailers, restaurant groups, boutique fitness and health &amp; wellness concepts to identify the right markets, structure the right agreements, and build sustainable international presence.
+              </p>
+              <p class="serif text-[1.05rem] leading-relaxed text-black">
+                With a network spanning the Middle East, North America, Europe, and Asia Pacific, Lauren brings together market intelligence, franchise legal structuring, and investor relations to create expansion strategies that actually execute — not just look good on paper.
+              </p>
+              <p class="serif text-[1.05rem] leading-relaxed text-black">
+                Her clients range from emerging franchise concepts seeking their first international territory to established brands looking to accelerate multi-market growth with the right master franchise or area development partners.
+              </p>
+              <p class="serif text-[1.05rem] leading-relaxed text-black">
+                Based in Dubai and active across global markets, Lauren combines on-the-ground regional knowledge with a wide international network — giving her clients both the strategic framework and the real-world relationships to make expansion happen.
+              </p>
+
+              <!-- Key facts -->
+              <div class="pt-4 grid grid-cols-3 gap-4 border-t border-gray-200">
+                <div class="pt-4">
+                  <p class="text-2xl font-bold text-teal">15+</p>
+                  <p class="text-xs text-black mt-1">Years experience</p>
+                </div>
+                <div class="pt-4">
+                  <p class="text-2xl font-bold text-teal">100+</p>
+                  <p class="text-xs text-black mt-1">Brands consulted</p>
+                </div>
+                <div class="pt-4">
+                  <p class="text-2xl font-bold text-teal">5</p>
+                  <p class="text-xs text-black mt-1">Continents</p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-4">
+                <a href="https://www.linkedin.com/in/laurenfarnoosh" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-teal text-sm font-semibold hover:text-teal-dark transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  Connect on LinkedIn
+                </a>
+                <button onclick="showPage('contact')" class="btn-primary px-6 py-2.5 text-sm font-semibold rounded-sm">Book a Call</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focus markets -->
+      <section class="py-16 bg-black">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 section-fade">
+          <p class="text-teal-light text-xs font-semibold tracking-[0.18em] uppercase mb-4 text-center">Current Focus Markets</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <span class="bg-white/10 text-cream text-sm font-medium px-5 py-2 rounded-sm">🇦🇪 Middle East</span>
+            <span class="bg-white/10 text-cream text-sm font-medium px-5 py-2 rounded-sm">🇺🇸 North America</span>
+            <span class="bg-white/10 text-cream text-sm font-medium px-5 py-2 rounded-sm">🇬🇧 Europe</span>
+            <span class="bg-white/10 text-cream text-sm font-medium px-5 py-2 rounded-sm">🌏 Asia Pacific</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 3 — SERVICES
+    ══════════════════════════════════════════════ -->
+    <div id="page-services" class="page">
+      <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-2xl mb-16 section-fade">
+            <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-4">What I Do</p>
+            <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">Services</h1>
+            <p class="serif text-[1.05rem] leading-relaxed text-black">
+              End-to-end franchise expansion consulting — from initial market feasibility to signed master franchise agreements and ongoing operational support.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 section-fade">
+            <div class="bg-gray-100 rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-teal/12 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3">Market Entry Strategy</h3>
+              <p class="serif text-sm leading-relaxed text-black">Feasibility analysis, market sizing, competitive landscape, regulatory review, and entry vehicle selection — so you enter new markets with confidence, not guesswork.</p>
+            </div>
+            <div class="bg-gray-100 rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-teal/12 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3">Partner &amp; Investor Matching</h3>
+              <p class="serif text-sm leading-relaxed text-black">Identifying, vetting, and introducing qualified master franchisees, area developers, and investors aligned to your brand values, capital requirements, and territory goals.</p>
+            </div>
+            <div class="bg-gray-100 rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-teal/12 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3">Franchise Agreement Structuring</h3>
+              <p class="serif text-sm leading-relaxed text-black">Deal structuring guidance for master franchise, area development, and joint-venture models — covering fee structures, territorial rights, performance schedules, and exit provisions.</p>
+            </div>
+            <div class="bg-gray-100 rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-teal/12 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3">Brand Localisation</h3>
+              <p class="serif text-sm leading-relaxed text-black">Adapting brand positioning, operations, and customer experience for cultural, regulatory, and competitive nuances in target markets without diluting core brand equity.</p>
+            </div>
+            <div class="bg-gray-100 rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-teal/12 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3">Franchise Development Acceleration</h3>
+              <p class="serif text-sm leading-relaxed text-black">For brands at inflection points — building or overhauling the FDD, sales funnel, franchisee recruitment systems, and training infrastructure to support rapid unit growth.</p>
+            </div>
+            <div class="bg-teal rounded-sm p-8 card-hover">
+              <div class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center mb-6">
+                <svg class="w-5 h-5 text-cream" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+              </div>
+              <h3 class="font-bold text-lg mb-3 text-cream">Advisory &amp; Ongoing Support</h3>
+              <p class="serif text-sm leading-relaxed text-gray-300">Retained advisory for franchisors navigating complex international markets — board-level strategic input, partner performance management, and expansion pipeline development.</p>
+            </div>
+          </div>
+          <div class="mt-16 text-center section-fade">
+            <button onclick="showPage('contact')" class="btn-primary px-8 py-3 text-sm font-semibold rounded-sm tracking-wide">Discuss Your Expansion Goals</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 4 — PARTNERS
+    ══════════════════════════════════════════════ -->
+    <div id="page-partners" class="page">
+      <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-2xl mb-16 section-fade">
+            <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-4">Ecosystem</p>
+            <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">International Partners &amp; Collaborators</h1>
+            <p class="serif text-[1.05rem] leading-relaxed text-black">
+              A curated network of franchise infrastructure experts, investors, accelerators, and industry platforms — collaborating to help brands scale across borders.
+            </p>
+          </div>
+          <div class="space-y-6 section-fade">
+            <a href="https://www.hudsonfranchise.com/" target="_blank" rel="noopener" class="block bg-gray-100 rounded-sm p-8 card-hover group">
+              <div class="flex flex-col md:flex-row md:items-start gap-6">
+                <div class="flex-shrink-0 w-24 h-14 bg-[#0f2044] rounded-sm flex items-center justify-center px-2 shadow-sm overflow-hidden">
+                  <img src="IMG_0682.jpg" alt="Hudson Franchise Ventures" class="max-h-12 max-w-full object-contain" />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <h3 class="font-bold text-xl group-hover:text-teal transition-colors">Hudson Franchise Ventures</h3>
+                    <svg class="w-4 h-4 text-black group-hover:text-teal transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </div>
+                  <p class="text-teal text-sm font-medium mb-3">Franchise Consulting &amp; Development</p>
+                  <p class="serif text-sm leading-relaxed text-black">A leading franchise consulting firm specialising in helping brands build and scale their franchise systems. Hudson brings deep expertise in franchise development, legal structuring, and franchisee recruitment to support brands at every stage of growth.</p>
+                  <p class="text-xs text-teal font-medium mt-4">hudsonfranchise.com →</p>
+                </div>
+              </div>
+            </a>
+            <a href="https://www.groeglobal.com/" target="_blank" rel="noopener" class="block bg-gray-100 rounded-sm p-8 card-hover group">
+              <div class="flex flex-col md:flex-row md:items-start gap-6">
+                <div class="flex-shrink-0 w-24 h-14 bg-white rounded-sm flex items-center justify-center px-3 shadow-sm">
+                  <img src="https://www.groeglobal.com/assets/logo-P_XXV0Gz.webp" alt="Groe Global" class="max-h-10 max-w-full object-contain" />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <h3 class="font-bold text-xl group-hover:text-teal transition-colors">Groe Global</h3>
+                    <svg class="w-4 h-4 text-black group-hover:text-teal transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </div>
+                  <p class="text-teal text-sm font-medium mb-3">The AI-Ready Franchise Development Company</p>
+                  <p class="serif text-sm leading-relaxed text-black">Groe Global modernises franchise systems for an AI-enabled era. With 24+ years in franchising, 60+ franchise brands served, and operations across 14+ countries, they rebuild franchise infrastructure — from HQ capacity and CRM systems to franchisee training and performance programs.</p>
+                  <div class="flex flex-wrap gap-3 mt-4">
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">60+ brands served</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">14+ countries</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">Elite Business Top 100</span>
+                  </div>
+                  <p class="text-xs text-teal font-medium mt-4">groeglobal.com →</p>
+                </div>
+              </div>
+            </a>
+            <a href="https://thefranchiseentrepreneur.com/" target="_blank" rel="noopener" class="block bg-gray-100 rounded-sm p-8 card-hover group">
+              <div class="flex flex-col md:flex-row md:items-start gap-6">
+                <div class="flex-shrink-0 w-24 h-14 bg-white rounded-sm flex items-center justify-center px-3 shadow-sm">
+                  <img src="https://thefranchiseentrepreneur.com/assets/logo-BDRIaeZd.png" alt="The Franchise Entrepreneur" class="max-h-10 max-w-full object-contain" />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <h3 class="font-bold text-xl group-hover:text-teal transition-colors">The Franchise Entrepreneur</h3>
+                    <svg class="w-4 h-4 text-black group-hover:text-teal transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </div>
+                  <p class="text-teal text-sm font-medium mb-3">Connecting franchise brands with the investors who grow them</p>
+                  <p class="serif text-sm leading-relaxed text-black">A leading digital platform and monthly publication connecting emerging franchise brands with investors, multi-unit operators, and decision-makers across global markets — providing editorial coverage, franchise opportunity listings, and deal-flow facilitation.</p>
+                  <div class="flex flex-wrap gap-3 mt-4">
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">Global investor network</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">Monthly magazine</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">48+ active opportunities</span>
+                  </div>
+                  <p class="text-xs text-teal font-medium mt-4">thefranchiseentrepreneur.com →</p>
+                </div>
+              </div>
+            </a>
+            <a href="https://www.quay.co/" target="_blank" rel="noopener" class="block bg-gray-100 rounded-sm p-8 card-hover group">
+              <div class="flex flex-col md:flex-row md:items-start gap-6">
+                <div class="flex-shrink-0 w-24 h-14 bg-teal rounded-sm flex items-center justify-center px-3 shadow-sm">
+                  <img src="https://images.squarespace-cdn.com/content/v1/680fd05c68425c29f73f3541/85386412-d99b-4198-b008-533c82f376d9/QuayLogoTag-WHT.png" alt="Quay Acceleration" class="max-h-10 max-w-full object-contain" />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <h3 class="font-bold text-xl group-hover:text-teal transition-colors">Quay Acceleration</h3>
+                    <svg class="w-4 h-4 text-black group-hover:text-teal transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </div>
+                  <p class="text-teal text-sm font-medium mb-3">NYC's Premier International Startup Accelerator</p>
+                  <p class="serif text-sm leading-relaxed text-black">NYC's leading acceleration program for international brands and startups entering the US market. With 20+ years of experience, 600+ alumni, and $1.18B raised by portfolio companies, QUAY connects global brands with US mentors, investors, and corporate partners to fast-track American market entry.</p>
+                  <div class="flex flex-wrap gap-3 mt-4">
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">600+ alumni startups</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">$1.18B raised</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">750+ mentors</span>
+                  </div>
+                  <p class="text-xs text-teal font-medium mt-4">quay.co →</p>
+                </div>
+              </div>
+            </a>
+            <a href="https://www.manhattancc.org/" target="_blank" rel="noopener" class="block bg-gray-100 rounded-sm p-8 card-hover group">
+              <div class="flex flex-col md:flex-row md:items-start gap-6">
+                <div class="flex-shrink-0 w-24 h-14 bg-white rounded-sm flex items-center justify-center px-3 shadow-sm">
+                  <img src="https://growthzonecmsprodeastus.azureedge.net/sites/396/2022/04/MCC-logo.png" alt="Manhattan Chamber of Commerce" class="max-h-10 max-w-full object-contain" />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-2">
+                    <h3 class="font-bold text-xl group-hover:text-teal transition-colors">Manhattan Chamber of Commerce</h3>
+                    <svg class="w-4 h-4 text-black group-hover:text-teal transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </div>
+                  <p class="text-teal text-sm font-medium mb-3">Fighting for Manhattan. Building Your Business.</p>
+                  <p class="serif text-sm leading-relaxed text-black">Representing 125,000+ businesses across New York City, the Manhattan Chamber of Commerce is a cornerstone institution for commercial advocacy, business development, and economic growth programming — a strategic gateway for international brands entering the US market.</p>
+                  <div class="flex flex-wrap gap-3 mt-4">
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">125,000+ member businesses</span>
+                    <span class="text-xs bg-teal/8 text-teal px-2.5 py-1 rounded-sm">575 Fifth Avenue, NYC</span>
+                  </div>
+                  <p class="text-xs text-teal font-medium mt-4">manhattancc.org →</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="mt-16 bg-black rounded-sm p-10 text-center section-fade">
+            <h2 class="text-2xl font-bold text-cream mb-3">Interested in a strategic partnership?</h2>
+            <p class="serif text-gray-300 mb-7">If you work in franchise development, investment, or international market access and see an opportunity to collaborate, I'd love to connect.</p>
+            <button onclick="showPage('contact')" class="bg-white text-teal font-semibold px-7 py-3 rounded-sm text-sm tracking-wide hover:bg-gray-100 transition-colors">Get in Touch</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         CONTACT (accessible via Book a Call button)
+    ══════════════════════════════════════════════ -->
+    <div id="page-contact" class="page">
+      <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-16">
+            <div class="section-fade">
+              <p class="text-teal text-xs font-semibold tracking-[0.18em] uppercase mb-4">Get in Touch</p>
+              <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">Let's talk about<br/>your expansion.</h1>
+              <p class="serif text-[1.05rem] leading-relaxed text-black mb-10">
+                Whether you're a franchisor exploring new territories, an investor evaluating opportunities, or a brand ready to take the leap internationally — I'm here to help map the path forward.
+              </p>
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold text-black uppercase tracking-widest mb-1">Email</p>
+                    <a href="mailto:contact@laurenmfarnoosh.com" class="text-teal font-medium hover:text-teal-dark transition-colors">contact@laurenmfarnoosh.com</a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 bg-teal/10 rounded-sm flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 text-teal" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold text-black uppercase tracking-widest mb-1">LinkedIn</p>
+                    <a href="https://www.linkedin.com/in/laurenfarnoosh" target="_blank" rel="noopener" class="text-teal font-medium hover:text-teal-dark transition-colors">linkedin.com/in/laurenfarnoosh</a>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-10 pt-8 border-t border-gray-200">
+                <p class="text-xs font-semibold text-black uppercase tracking-widest mb-2">Based in</p>
+                <p class="font-medium text-black">Dubai, UAE · Available globally</p>
+              </div>
+            </div>
+            <div class="section-fade">
+              <div class="bg-gray-100 rounded-sm p-8">
+                <h2 class="font-bold text-xl mb-6">Send a message</h2>
+                <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-5">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">First name *</label>
+                      <input type="text" name="first_name" required class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors" placeholder="Jane" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">Last name *</label>
+                      <input type="text" name="last_name" required class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors" placeholder="Smith" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">Email *</label>
+                    <input type="email" name="email" required class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors" placeholder="jane@brand.com" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">Company / Brand</label>
+                    <input type="text" name="company" class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors" placeholder="Your brand name" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">I am a…</label>
+                    <select name="role" class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors appearance-none">
+                      <option value="">Select…</option>
+                      <option>Franchisor seeking international partners</option>
+                      <option>Investor / franchisee seeking opportunities</option>
+                      <option>Retailer exploring international expansion</option>
+                      <option>Restaurant / F&amp;B brand</option>
+                      <option>Boutique fitness or wellness concept</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-black uppercase tracking-widest mb-2">Message *</label>
+                    <textarea name="message" required rows="4" class="w-full bg-white border border-gray-200 focus:border-teal rounded-sm px-4 py-3 text-sm outline-none transition-colors resize-none" placeholder="Tell me about your brand, target markets, and what you're trying to achieve…"></textarea>
+                  </div>
+                  <button type="submit" class="btn-primary w-full py-3 text-sm font-semibold rounded-sm tracking-wide">Send Message</button>
+                </form>
+                <div id="form-success" class="hidden text-center py-12">
+                  <div class="w-14 h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  </div>
+                  <h3 class="font-bold text-lg mb-2">Message sent!</h3>
+                  <p class="serif text-sm text-black">Thank you — I'll be in touch shortly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="bg-black text-cream py-12">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-10">
+        <div>
+          <p class="font-bold text-lg mb-2">Lauren Farnoosh</p>
+          <p class="text-gray-300 text-sm serif leading-relaxed">International Franchise Expansion Consultant. Helping ambitious brands scale across borders.</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-black uppercase tracking-widest mb-4">Navigation</p>
+          <div class="space-y-2">
+            <button onclick="showPage('home')"     class="block text-sm text-gray-300 hover:text-cream transition-colors">Home</button>
+            <button onclick="showPage('about')"    class="block text-sm text-gray-300 hover:text-cream transition-colors">About</button>
+            <button onclick="showPage('services')" class="block text-sm text-gray-300 hover:text-cream transition-colors">Services</button>
+            <button onclick="showPage('partners')" class="block text-sm text-gray-300 hover:text-cream transition-colors">Partners</button>
+            <button onclick="showPage('contact')"  class="block text-sm text-gray-300 hover:text-cream transition-colors">Contact</button>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-black uppercase tracking-widest mb-4">Contact</p>
+          <div class="space-y-2">
+            <a href="mailto:contact@laurenmfarnoosh.com" class="block text-sm text-gray-300 hover:text-cream transition-colors">contact@laurenmfarnoosh.com</a>
+            <a href="https://www.linkedin.com/in/laurenfarnoosh" target="_blank" rel="noopener" class="block text-sm text-gray-300 hover:text-cream transition-colors">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-xs text-black">© 2026 Lauren Farnoosh. All rights reserved.</p>
+        <p class="text-xs text-black">Dubai, UAE · Available globally</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const pages = ['home', 'about', 'services', 'partners', 'contact'];
+
+    function showPage(id) {
+      pages.forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('active', p === id);
+      });
+      document.querySelectorAll('[data-page]').forEach(el => {
+        el.classList.toggle('active', el.dataset.page === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(triggerFades, 50);
+    }
+
+    function toggleMobile() {
+      const menu  = document.getElementById('mobile-menu');
+      const open  = document.getElementById('icon-open');
+      const close = document.getElementById('icon-close');
+      const isOpen = menu.classList.toggle('open');
+      open.classList.toggle('hidden', isOpen);
+      close.classList.toggle('hidden', !isOpen);
+    }
+
+    function triggerFades() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.section-fade:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('shadow-md', window.scrollY > 8);
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Franchise Expansion Enquiry — ' + (data.get('company') || data.get('first_name')));
+      const body = encodeURIComponent(
+        'Name: ' + data.get('first_name') + ' ' + data.get('last_name') + '\n' +
+        'Email: ' + data.get('email') + '\n' +
+        'Company: ' + (data.get('company') || '—') + '\n' +
+        'Role: ' + (data.get('role') || '—') + '\n\nMessage:\n' + data.get('message')
+      );
+      window.location.href = 'mailto:contact@laurenmfarnoosh.com?subject=' + subject + '&body=' + body;
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-success').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', triggerFades);
+  </script>
+</body>
+</html>
